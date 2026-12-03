@@ -1,4 +1,4 @@
-# Tylax (MiniMVC)
+# Tylax — PHP Mini MVC Framework
 
 A small, educational PHP MVC framework inspired by Laravel and built on top of
 [Pecee SimpleRouter](https://github.com/skipperbent/simple-php-router), `vlucas/phpdotenv`, and PDO.
@@ -10,12 +10,12 @@ form that exercises routing, dependency injection, form requests, validation, an
 
 ## Requirements
 
-| Requirement | Version / notes |
-| --- | --- |
-| PHP | 8.1 or newer (`mixed`, array unpacking, `str_starts_with`) |
-| Composer | 2.x |
-| Database | MySQL 5.7+ / MariaDB (an SQLite block exists in the config but is not wired up yet) |
-| Web server | Apache with `mod_rewrite`, Nginx, or the bundled PHP development server |
+| Requirement | Version / notes                                                                     |
+| ----------- | ----------------------------------------------------------------------------------- |
+| PHP         | 8.1 or newer (`mixed`, array unpacking, `str_starts_with`)                          |
+| Composer    | 2.x                                                                                 |
+| Database    | MySQL 5.7+ / MariaDB (an SQLite block exists in the config but is not wired up yet) |
+| Web server  | Apache with `mod_rewrite`, Nginx, or the bundled PHP development server             |
 
 ---
 
@@ -59,19 +59,19 @@ form that exercises routing, dependency injection, form requests, validation, an
 
 ## Environment variables
 
-| Key | Default | Purpose |
-| --- | --- | --- |
-| `APP_ENV` | `production` | `local` displays detailed errors; the bundled `.env` sets it to `local` |
-| `APP_URL` | `http://127.0.0.1:8000` | Base URL used by `asset_url()` |
-| `DB_CONNECTION` | `mysql` | Connection name in `config/database.php` |
-| `DB_HOST` | `localhost` | Database host |
-| `DB_PORT` | `3306` | Database port |
-| `DB_NAME` | `learning` | Database name |
-| `DB_USER` | `root` | Database user |
-| `DB_PASS` | _(empty)_ | Database password |
-| `DB_CHARSET` | `utf8mb4` | Connection charset |
-| `LOG_LEVEL` | `info` | Minimum level written to the log (`debug` ... `emergency`) |
-| `FORCE_HTTPS` | `false` | Reserved; not enforced yet |
+| Key             | Default                 | Purpose                                                                 |
+| --------------- | ----------------------- | ----------------------------------------------------------------------- |
+| `APP_ENV`       | `production`            | `local` displays detailed errors; the bundled `.env` sets it to `local` |
+| `APP_URL`       | `http://127.0.0.1:8000` | Base URL used by `asset_url()`                                          |
+| `DB_CONNECTION` | `mysql`                 | Connection name in `config/database.php`                                |
+| `DB_HOST`       | `localhost`             | Database host                                                           |
+| `DB_PORT`       | `3306`                  | Database port                                                           |
+| `DB_NAME`       | `learning`              | Database name                                                           |
+| `DB_USER`       | `root`                  | Database user                                                           |
+| `DB_PASS`       | _(empty)_               | Database password                                                       |
+| `DB_CHARSET`    | `utf8mb4`               | Connection charset                                                      |
+| `LOG_LEVEL`     | `info`                  | Minimum level written to the log (`debug` ... `emergency`)              |
+| `FORCE_HTTPS`   | `false`                 | Reserved; not enforced yet                                              |
 
 `bootstrap/app.php` stops immediately if `.env` is missing or lacks `DB_HOST`, `DB_NAME`, or `DB_USER`.
 
@@ -152,15 +152,15 @@ Route::get('/portfolios/{id}', [PortfolioController::class, 'show'])->name('port
 
 ### Registered routes
 
-| Method | URI | Handler | Name |
-| --- | --- | --- | --- |
-| GET | `/` | Closure | - |
-| GET | `/portfolios` | `PortfolioController@index` | - |
-| GET | `/portfolios/create` | `PortfolioController@create` | - |
-| POST | `/portfolios/store` | `PortfolioController@store` | `portfolios.store` |
-| GET | `/portfolios/{id}` | `PortfolioController@show` | `portfolios.show` |
-| GET | `/register` | `AuthController@register` | `auth.register` |
-| POST | `/register` | `AuthController@store` | `auth.store` |
+| Method | URI                  | Handler                      | Name               |
+| ------ | -------------------- | ---------------------------- | ------------------ |
+| GET    | `/`                  | Closure                      | -                  |
+| GET    | `/portfolios`        | `PortfolioController@index`  | -                  |
+| GET    | `/portfolios/create` | `PortfolioController@create` | -                  |
+| POST   | `/portfolios/store`  | `PortfolioController@store`  | `portfolios.store` |
+| GET    | `/portfolios/{id}`   | `PortfolioController@show`   | `portfolios.show`  |
+| GET    | `/register`          | `AuthController@register`    | `auth.register`    |
+| POST   | `/register`          | `AuthController@store`       | `auth.store`       |
 
 Generate URLs from route names with the router helper:
 
@@ -296,13 +296,13 @@ return view('portfolios.index', compact('portfolios'));
 `view()` resolves dot notation to `resources/views/portfolios/index.php` and extracts the
 data array into local variables.
 
-| Helper | Description |
-| --- | --- |
-| `view($path, $data = [])` | Render a PHP view file |
-| `asset_url($path = '')` | Build a URL from `APP_URL` |
-| `url($name, ...)` | Generate a URL for a named route (SimpleRouter) |
-| `redirect($url)` | Redirect the response (SimpleRouter) |
-| `response()` | Access the response object (SimpleRouter) |
+| Helper                    | Description                                     |
+| ------------------------- | ----------------------------------------------- |
+| `view($path, $data = [])` | Render a PHP view file                          |
+| `asset_url($path = '')`   | Build a URL from `APP_URL`                      |
+| `url($name, ...)`         | Generate a URL for a named route (SimpleRouter) |
+| `redirect($url)`          | Redirect the response (SimpleRouter)            |
+| `response()`              | Access the response object (SimpleRouter)       |
 
 ---
 
@@ -316,14 +316,14 @@ data array into local variables.
 
 ## Troubleshooting
 
-| Symptom | Fix |
-| --- | --- |
-| `Critical Error: .env file is missing or corrupted` | Copy `.env.example` to `.env` and fill in the database values |
-| `SQLSTATE[HY000] [2002] ... refused` | Start MySQL/MariaDB and verify `DB_HOST`, `DB_PORT`, and credentials |
-| 404 for every route except `/` | Enable `mod_rewrite` or use `php serve`, which serves `public/` directly |
-| `View file not found` | Check the path relative to `resources/views` (dots and slashes are interchangeable) |
-| `url()` cannot find a route | Make sure the route has `->name('...')` and use that exact name |
-| Blank page / 500 | Inspect `storage/logs/app-*.log` and set `APP_ENV=local` while debugging |
+| Symptom                                             | Fix                                                                                 |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `Critical Error: .env file is missing or corrupted` | Copy `.env.example` to `.env` and fill in the database values                       |
+| `SQLSTATE[HY000] [2002] ... refused`                | Start MySQL/MariaDB and verify `DB_HOST`, `DB_PORT`, and credentials                |
+| 404 for every route except `/`                      | Enable `mod_rewrite` or use `php serve`, which serves `public/` directly            |
+| `View file not found`                               | Check the path relative to `resources/views` (dots and slashes are interchangeable) |
+| `url()` cannot find a route                         | Make sure the route has `->name('...')` and use that exact name                     |
+| Blank page / 500                                    | Inspect `storage/logs/app-*.log` and set `APP_ENV=local` while debugging            |
 
 ---
 
