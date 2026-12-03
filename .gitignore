@@ -1,0 +1,6 @@
+.env
+/vendor/
+/public/storage
+/storage/*.key
+/node_modules
+npm-debug.log

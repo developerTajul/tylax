@@ -1,0 +1,26 @@
+#!/usr/bin/env php
+<?php
+
+// টার্মিনালে কালারফুল টেক্সট দেখানোর জন্য কালার কোড
+$green = "\033[32m";
+$yellow = "\033[33m";
+$reset = "\033[0m";
+
+// ১. হোস্ট এবং পোর্ট সেটআপ 
+$host = '127.0.0.1';
+// যদি ইউজার কাস্টম পোর্ট দেয় (যেমন: php serve 8080), তাহলে সেটি নেবে, নাহলে ডিফল্ট 8000
+$port = isset($argv[1]) ? $argv[1] : 8000; 
+
+// ২. ডকুমেন্ট রুট সেট করা (সরাসরি public ফোল্ডার)
+$docroot = __DIR__ . DIRECTORY_SEPARATOR . 'public';
+
+echo "{$green}🚀 MiniMVC Development Server started!{$reset}\n";
+echo "👉 Local URL: {$yellow}http://{$host}:{$port}{$reset}\n";
+echo "Press Ctrl+C to stop the server.\n\n";
+
+// ৩. পিএইচপির বিল্ট-ইন সার্ভার রান করার কমান্ড তৈরি
+// কমান্ডটি দেখতে এমন হবে: php -S 127.0.0.1:8000 -t /path/to/minimvc/public
+$command = sprintf('php -S %s:%d -t %s', $host, $port, escapeshellarg($docroot));
+
+// ৪. কমান্ডটি এক্সিকিউট করা
+passthru($command);

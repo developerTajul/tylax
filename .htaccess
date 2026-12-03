@@ -1,0 +1,12 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ১. ডাইনামিক রিডাইরেক্ট (কোনো ফোল্ডারের নাম হার্ডকোড করা নেই)
+    # এটি নিজে থেকেই যেকোনো ফোল্ডারের নাম চিনে নেবে (%1 এর মাধ্যমে)
+    RewriteCond %{THE_REQUEST} \ /([^/]+/)*public/([^\?\ ]*)
+    RewriteRule ^public/(.*)$ /%1$1 [L,R=301]
+
+    # ২. ব্যাকগ্রাউন্ডে public ফোল্ডারে পাঠানো
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
